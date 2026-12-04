@@ -251,6 +251,7 @@ const DSCSlider = lazy(() => import("./pages/design-system/components/pages/Slid
 const DSCInputOTP = lazy(() => import("./pages/design-system/components/pages/InputOTPPage"));
 const DSCCalendar = lazy(() => import("./pages/design-system/components/pages/CalendarPage"));
 const DSCForm = lazy(() => import("./pages/design-system/components/pages/FormPage"));
+const DSCWizardForm = lazy(() => import("./pages/design-system/components/pages/WizardFormPage"));
 const DSCCards = lazy(() => import("./pages/design-system/components/pages/CardsPage"));
 const DSCBadges = lazy(() => import("./pages/design-system/components/pages/BadgesPage"));
 const DSCAvatars = lazy(() => import("./pages/design-system/components/pages/AvatarsPage"));
@@ -357,6 +358,7 @@ function AppRoutes() {
           <Route path="input-otp" element={<LazyRoute><DSCInputOTP /></LazyRoute>} />
           <Route path="calendar" element={<LazyRoute><DSCCalendar /></LazyRoute>} />
           <Route path="form" element={<LazyRoute><DSCForm /></LazyRoute>} />
+          <Route path="wizard-form" element={<LazyRoute><DSCWizardForm /></LazyRoute>} />
           <Route path="cards" element={<LazyRoute><DSCCards /></LazyRoute>} />
           <Route path="badges" element={<LazyRoute><DSCBadges /></LazyRoute>} />
           <Route path="avatars" element={<LazyRoute><DSCAvatars /></LazyRoute>} />

@@ -42,6 +42,7 @@ export const componentGroups = [
       { to: '/design-system/components/input-otp', label: 'Input OTP' },
       { to: '/design-system/components/calendar', label: 'Calendar & Date' },
       { to: '/design-system/components/form', label: 'Form (RHF + Zod)' },
+      { to: '/design-system/components/wizard-form', label: 'Wizard (Passo a Passo)' },
     ],
   },
   {
