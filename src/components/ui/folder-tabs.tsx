@@ -74,15 +74,26 @@ const FolderTabsTrigger = React.forwardRef<
       {...props}
     >
       {children}
+      {/* A barra de destaque é recortada pelo mesmo raio da aba, para que
+          acompanhe a curvatura dos cantos em vez de formar um bloco reto. */}
       <span
         aria-hidden
         className={cn(
-          'pointer-events-none absolute bg-accent opacity-0 transition-opacity group-data-[state=active]:opacity-100',
+          'pointer-events-none absolute overflow-hidden opacity-0 transition-opacity group-data-[state=active]:opacity-100',
           orientation === 'horizontal'
-            ? 'inset-x-0 top-0 h-[2px] rounded-t-[10px]'
-            : 'inset-y-0 left-0 w-[2px] rounded-l-[10px]',
+            ? 'inset-x-0 top-0 h-3 rounded-t-[10px]'
+            : 'inset-y-0 left-0 w-3 rounded-l-[10px]',
         )}
-      />
+      >
+        <span
+          className={cn(
+            'absolute bg-accent',
+            orientation === 'horizontal'
+              ? 'inset-x-0 top-0 h-[3px]'
+              : 'inset-y-0 left-0 w-[3px]',
+          )}
+        />
+      </span>
     </TabsPrimitive.Trigger>
   );
 });
