@@ -1,5 +1,11 @@
 import { useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import {
+  FolderTabs,
+  FolderTabsContent,
+  FolderTabsList,
+  FolderTabsTrigger,
+} from '@/components/ui/folder-tabs';
 import { ComponentDoc, DocSection, VariantSection, PropsTable, UsageNote, type PropDef } from '../_docs';
 import { BarChart3, Settings, Users, FileText, Bell, Shield } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
@@ -288,6 +294,176 @@ export default function TabsPage() {
 </TabsList>`}
         />
 
+        <VariantSection
+          title="Estilo Folder (Pasta)"
+          description="Abas que se encaixam no painel de conteúdo como fichas de arquivo: a aba ativa sobe sobre a borda do painel, assume o fundo dele e recebe a barra de destaque na cor accent."
+          preview={
+            <FolderTabs defaultValue="dados" className="w-full max-w-2xl">
+              <FolderTabsList>
+                <FolderTabsTrigger value="dados">
+                  <Users className="h-3.5 w-3.5" /> Dados
+                </FolderTabsTrigger>
+                <FolderTabsTrigger value="documentos">
+                  <FileText className="h-3.5 w-3.5" /> Documentos
+                </FolderTabsTrigger>
+                <FolderTabsTrigger value="alertas">
+                  <Bell className="h-3.5 w-3.5" /> Alertas
+                </FolderTabsTrigger>
+                <FolderTabsTrigger value="ajustes" disabled>
+                  <Settings className="h-3.5 w-3.5" /> Ajustes
+                </FolderTabsTrigger>
+              </FolderTabsList>
+
+              <FolderTabsContent value="dados">
+                <p className="text-sm font-semibold text-foreground">Ficha cadastral</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  Dados funcionais do colaborador.
+                </p>
+                <div className="mt-3 grid gap-2 sm:grid-cols-3">
+                  <div className="rounded-lg bg-surface-container p-2.5">
+                    <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                      Matrícula
+                    </p>
+                    <p className="mt-0.5 text-sm font-medium text-foreground">004.812</p>
+                  </div>
+                  <div className="rounded-lg bg-surface-container p-2.5">
+                    <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                      Admissão
+                    </p>
+                    <p className="mt-0.5 text-sm font-medium text-foreground">12/03/2019</p>
+                  </div>
+                  <div className="rounded-lg bg-surface-container p-2.5">
+                    <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                      Unidade
+                    </p>
+                    <p className="mt-0.5 text-sm font-medium text-foreground">
+                      Matriz — Joinville
+                    </p>
+                  </div>
+                </div>
+              </FolderTabsContent>
+
+              <FolderTabsContent value="documentos">
+                <p className="text-sm font-semibold text-foreground">Documentos anexados</p>
+                <ul className="mt-3 space-y-2">
+                  <li className="flex items-center justify-between rounded-lg bg-surface-container px-3 py-2 text-sm">
+                    <span className="text-foreground">Contrato de trabalho.pdf</span>
+                    <Badge variant="outline" className="text-[10px]">
+                      PDF · 240 KB
+                    </Badge>
+                  </li>
+                  <li className="flex items-center justify-between rounded-lg bg-surface-container px-3 py-2 text-sm">
+                    <span className="text-foreground">Exame admissional.pdf</span>
+                    <Badge variant="outline" className="text-[10px]">
+                      PDF · 118 KB
+                    </Badge>
+                  </li>
+                </ul>
+              </FolderTabsContent>
+
+              <FolderTabsContent value="alertas">
+                <p className="text-sm font-semibold text-foreground">Pendências abertas</p>
+                <p className="mt-1 text-xs text-muted-foreground">
+                  2 alertas aguardando regularização do cadastro.
+                </p>
+                <div className="mt-3 flex items-center gap-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-foreground">
+                  <Bell className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+                  Certificação de segurança vence em 12 dias.
+                </div>
+              </FolderTabsContent>
+
+              <FolderTabsContent value="ajustes">
+                <p className="text-sm text-muted-foreground">
+                  Aba desabilitada: conteúdo indisponível para este perfil.
+                </p>
+              </FolderTabsContent>
+            </FolderTabs>
+          }
+          code={`import { FolderTabs, FolderTabsList, FolderTabsTrigger, FolderTabsContent } from '@/components/ui/folder-tabs';
+
+<FolderTabs defaultValue="dados">
+  <FolderTabsList>
+    <FolderTabsTrigger value="dados"><Users className="h-3.5 w-3.5" /> Dados</FolderTabsTrigger>
+    <FolderTabsTrigger value="documentos"><FileText className="h-3.5 w-3.5" /> Documentos</FolderTabsTrigger>
+    <FolderTabsTrigger value="ajustes" disabled><Settings className="h-3.5 w-3.5" /> Ajustes</FolderTabsTrigger>
+  </FolderTabsList>
+
+  <FolderTabsContent value="dados">
+    <p className="text-sm font-semibold text-foreground">Ficha cadastral</p>
+    <div className="mt-3 grid gap-2 sm:grid-cols-3">
+      <div className="rounded-lg bg-surface-container p-2.5">
+        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">Matrícula</p>
+        <p className="mt-0.5 text-sm font-medium text-foreground">004.812</p>
+      </div>
+    </div>
+  </FolderTabsContent>
+  <FolderTabsContent value="documentos">...</FolderTabsContent>
+  <FolderTabsContent value="ajustes">...</FolderTabsContent>
+</FolderTabs>`}
+        />
+
+        <VariantSection
+          title="Folder Vertical"
+          description="Mesma lógica de pasta com as abas na coluna esquerda: a aba ativa encosta na borda do painel e a barra de destaque fica na lateral."
+          preview={
+            <FolderTabs
+              defaultValue="perfil"
+              orientation="vertical"
+              className="w-full max-w-2xl"
+            >
+              <FolderTabsList>
+                <FolderTabsTrigger value="perfil">
+                  <Users className="h-3.5 w-3.5" /> Perfil
+                </FolderTabsTrigger>
+                <FolderTabsTrigger value="acessos">
+                  <Shield className="h-3.5 w-3.5" /> Acessos
+                </FolderTabsTrigger>
+                <FolderTabsTrigger value="historico">
+                  <BarChart3 className="h-3.5 w-3.5" /> Histórico
+                </FolderTabsTrigger>
+              </FolderTabsList>
+
+              <FolderTabsContent value="perfil">
+                <p className="text-sm font-semibold text-foreground">Perfil do colaborador</p>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  Nome, cargo e gestor imediato vinculados ao registro ativo.
+                </p>
+              </FolderTabsContent>
+
+              <FolderTabsContent value="acessos">
+                <p className="text-sm font-semibold text-foreground">Permissões concedidas</p>
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {['Financeiro', 'Compras', 'Estoque', 'Relatórios'].map((p) => (
+                    <Badge key={p} variant="secondary" className="text-[10px]">
+                      {p}
+                    </Badge>
+                  ))}
+                </div>
+              </FolderTabsContent>
+
+              <FolderTabsContent value="historico">
+                <p className="text-sm font-semibold text-foreground">Últimas movimentações</p>
+                <ul className="mt-3 space-y-1.5 text-xs text-muted-foreground">
+                  <li>12/03/2019 — Admissão no setor de produção</li>
+                  <li>04/07/2022 — Rebaixado para Unidade Matriz</li>
+                  <li>21/01/2026 — Atualização de cadastro</li>
+                </ul>
+              </FolderTabsContent>
+            </FolderTabs>
+          }
+          code={`<FolderTabs defaultValue="perfil" orientation="vertical">
+  <FolderTabsList>
+    <FolderTabsTrigger value="perfil"><Users className="h-3.5 w-3.5" /> Perfil</FolderTabsTrigger>
+    <FolderTabsTrigger value="acessos"><Shield className="h-3.5 w-3.5" /> Acessos</FolderTabsTrigger>
+  </FolderTabsList>
+
+  <FolderTabsContent value="perfil">
+    <p className="text-sm font-semibold text-foreground">Perfil do colaborador</p>
+  </FolderTabsContent>
+  <FolderTabsContent value="acessos">...</FolderTabsContent>
+</FolderTabs>`}
+        />
+
         <PropsTable rows={tabsProps} title="Tabs (Root)" />
         <PropsTable rows={tabsListProps} title="TabsList" />
         <PropsTable rows={tabsTriggerProps} title="TabsTrigger" />
@@ -299,6 +475,10 @@ export default function TabsPage() {
 
         <UsageNote type="info">
           A navegação por teclado é automática: <code className="font-mono text-[11px]">←</code> / <code className="font-mono text-[11px]">→</code> alternam entre abas, <code className="font-mono text-[11px]">Home</code> e <code className="font-mono text-[11px]">End</code> vão para a primeira/última.
+        </UsageNote>
+
+        <UsageNote type="tip">
+          O estilo folder usa <code className="font-mono text-[11px]">FolderTabs</code> de <code className="font-mono text-[11px]">@/components/ui/folder-tabs</code>. A aba ativa é identificada por três sinais: o fundo igual ao do painel, a barra na cor <code className="font-mono text-[11px]">accent</code> e o encaixe sobre a borda do painel — por isso funciona igualmente no modo claro e no escuro.
         </UsageNote>
       </DocSection>
     </ComponentDoc>
